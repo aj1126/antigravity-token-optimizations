@@ -353,7 +353,7 @@ def run_compression(dry_run=True):
     files_processed = []
 
     # 1. Global skills
-    global_dir = r"C:\Users\ajjuk\.gemini\config\skills"
+    global_dir = os.path.join(os.path.expanduser("~"), ".gemini", "config", "skills")
     if os.path.exists(global_dir):
         for name, new_content in GLOBAL_SKILLS_DATA.items():
             filepath = os.path.join(global_dir, name, "SKILL.md")
@@ -370,7 +370,7 @@ def run_compression(dry_run=True):
                         f.write(new_content)
 
     # 2. Built-in science skills
-    science_skills_dir = r"C:\Users\ajjuk\.gemini\config\plugins\science\skills"
+    science_skills_dir = os.path.join(os.path.expanduser("~"), ".gemini", "config", "plugins", "science", "skills")
     if os.path.exists(science_skills_dir):
         for entry in os.listdir(science_skills_dir):
             entry_path = os.path.join(science_skills_dir, entry)
@@ -394,7 +394,7 @@ def run_compression(dry_run=True):
                         print(f"Error compressing {filepath}: {e}")
 
     # 3. Built-in android-cli skill
-    android_cli_path = r"C:\Users\ajjuk\.gemini\config\plugins\android-cli-plugin\skills\SKILL.md"
+    android_cli_path = os.path.join(os.path.expanduser("~"), ".gemini", "config", "plugins", "android-cli-plugin", "skills", "SKILL.md")
     if os.path.exists(android_cli_path):
         with open(android_cli_path, 'r', encoding='utf-8') as f:
             orig_content = f.read()
