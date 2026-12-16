@@ -73,7 +73,7 @@ def compress_instructions_md(content):
     return result.strip() + '\n'
 
 def run_mcp_optimization(dry_run=True):
-    mcp_dir = r"C:\Users\ajjuk\.gemini\antigravity\mcp"
+    mcp_dir = os.path.join(os.path.expanduser("~"), ".gemini", "antigravity", "mcp")
     total_original_bytes = 0
     total_compressed_bytes = 0
     files_processed = []
